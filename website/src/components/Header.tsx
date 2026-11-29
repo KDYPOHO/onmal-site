@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BRAND, LINKS } from '../constants/assets';
 import { SupportedLanguage, translations } from '../utils/i18n';
+import { home } from '../content/home';
+import { DancheongBand } from './Dancheong';
 
 interface HeaderProps {
   lang: SupportedLanguage;
@@ -19,13 +21,13 @@ export function Header({ lang, onChangeLanguage }: HeaderProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const h = home[lang].nav;
   const links: Array<[string, string]> = [
-    ['#features', t.features],
-    ['#how-it-works', t.howItWorks],
-    ['#screenshots', t.screenshots],
-    ['#development', t.development],
-    ['#faq', t.faq],
-    ['#video', t.video],
+    ['#features', h.points],
+    ['#how-it-works', h.steps],
+    ['#screenshots', h.screens],
+    ['#video', h.video],
+    ['#faq', h.faq],
   ];
 
   const langToggle = (
@@ -37,6 +39,7 @@ export function Header({ lang, onChangeLanguage }: HeaderProps) {
 
   return (
     <header className="site-header">
+      <DancheongBand />
       <div className="wrap">
         <a className="brand" href="#top" aria-label={t.brandHomeAria}>
           <img src={BRAND.mark96} alt="" width={34} height={34} />
@@ -52,7 +55,7 @@ export function Header({ lang, onChangeLanguage }: HeaderProps) {
         </nav>
         {langToggle}
         <a className="btn btn-primary btn-small header-steam" href={LINKS.steam} target="_blank" rel="noopener noreferrer">
-          {t.steam}
+          {h.cta}
         </a>
         <button
           type="button"
