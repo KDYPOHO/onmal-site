@@ -99,7 +99,7 @@ export const home = {
       title: '지금 상태',
       rows: [
         { label: 'Steam Playtest', value: '참여 가능' },
-        { label: '기본 빌드', value: '0.2.6 (Build 26893260)' },
+        { label: '기본 빌드', value: '0.2.7 (Build 27005447)' },
         { label: '정식 출시', value: '미정' },
       ],
       more: '자세한 개발 현황 보기',
@@ -193,7 +193,7 @@ export const home = {
       title: 'Where things stand',
       rows: [
         { label: 'Steam Playtest', value: 'Open' },
-        { label: 'Default build', value: '0.2.6 (Build 26893260)' },
+        { label: 'Default build', value: '0.2.7 (Build 27005447)' },
         { label: 'Full release', value: 'Not scheduled' },
       ],
       more: 'Full development details',
