@@ -55,28 +55,28 @@ test('both languages state the current Playtest build and keep 0.1.0 as in prepa
   assert.match(JSON.stringify(translations.en.development), /spare time/);
 });
 
-test('Screenshot metadata and captions do not assert 0.3.1 version on images', () => {
+test('Screenshot metadata and captions do not assert 0.4.0 version on images', () => {
   const ko = translations.ko;
   const en = translations.en;
 
-  assert.ok(!ko.hero.heroImageCaption.includes('0.3.1'));
+  assert.ok(!ko.hero.heroImageCaption.includes('0.4.0'));
   assert.ok(ko.hero.heroImageCaption.includes('공식 앱 화면'));
-  assert.ok(!ko.gallery.title.includes('0.3.1'));
-  assert.ok(!ko.howItWorks.staticNotice.includes('0.3.1'));
+  assert.ok(!ko.gallery.title.includes('0.4.0'));
+  assert.ok(!ko.howItWorks.staticNotice.includes('0.4.0'));
 
-  assert.ok(!en.hero.heroImageCaption.includes('0.3.1'));
-  assert.ok(!en.gallery.title.includes('0.3.1'));
-  assert.ok(!en.howItWorks.staticNotice.includes('0.3.1'));
+  assert.ok(!en.hero.heroImageCaption.includes('0.4.0'));
+  assert.ok(!en.gallery.title.includes('0.4.0'));
+  assert.ok(!en.howItWorks.staticNotice.includes('0.4.0'));
 
   for (const shot of SCREENSHOTS) {
     assert.ok(shot.url.includes('shots/0.2.3/'));
     assert.ok(shot.titleKo.includes('0.2.3') && shot.titleEn.includes('0.2.3'));
-    assert.ok(!shot.titleKo.includes('0.3.1'));
-    assert.ok(!shot.descKo.includes('0.3.1'));
-    assert.ok(!shot.altKo.includes('0.3.1'));
-    assert.ok(!shot.titleEn.includes('0.3.1'));
-    assert.ok(!shot.descEn.includes('0.3.1'));
-    assert.ok(!shot.altEn.includes('0.3.1'));
+    assert.ok(!shot.titleKo.includes('0.4.0'));
+    assert.ok(!shot.descKo.includes('0.4.0'));
+    assert.ok(!shot.altKo.includes('0.4.0'));
+    assert.ok(!shot.titleEn.includes('0.4.0'));
+    assert.ok(!shot.descEn.includes('0.4.0'));
+    assert.ok(!shot.altEn.includes('0.4.0'));
   }
 });
 
