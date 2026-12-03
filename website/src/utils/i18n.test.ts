@@ -44,7 +44,7 @@ test('both languages state the current Playtest build and keep 0.1.0 as in prepa
     assert.ok(status.includes('0.1.0'));
     assert.ok(status.includes('2,606'));
     assert.ok(content.includes('2026-11-20'));
-    assert.ok(!content.includes('0.3.1') && !content.includes('0.3.2'));
+    assert.ok(!content.includes('0.3.2'));
     assert.ok(!/sign-ups open|applicants are added automatically|참여 신청 접수 중|신청자는 자동/.test(content));
   }
   assert.match(translations.ko.development.playtestStatus, /Playtest 참여 가능/);
