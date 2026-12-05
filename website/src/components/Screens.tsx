@@ -5,7 +5,7 @@ import { home } from '../content/home';
 import { SupportedLanguage } from '../utils/i18n';
 import { Viewer } from './Viewer';
 
-const IDS = [1, 2, 3, 4];
+const IDS = [1, 2, 4];
 
 export function Screens({ lang }: { lang: SupportedLanguage }) {
   const t = home[lang].screens;
