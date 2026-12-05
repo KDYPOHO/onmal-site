@@ -70,7 +70,7 @@ export const home = {
     screens: {
       title: '실제 앱 화면',
       note: '2026-11-22 Windows 0.2.3에서 앱이 직접 찍은 화면입니다. 자막은 예시 문장입니다.',
-      tabs: ['통역 화면', '게임 위 자막', '음성방', '설정'],
+      tabs: ['통역 화면', '게임 위 자막', '설정'],
       open: '크게 보기',
       close: '닫기',
     },
@@ -99,7 +99,7 @@ export const home = {
       title: '지금 상태',
       rows: [
         { label: 'Steam Playtest', value: '참여 가능' },
-        { label: '기본 빌드', value: '0.5.0 (Build 27157232)' },
+        { label: '기본 빌드', value: '0.6.0 (Build 27165051)' },
         { label: '정식 출시', value: '미정' },
       ],
       more: '자세한 개발 현황 보기',
@@ -164,7 +164,7 @@ export const home = {
     screens: {
       title: 'Real app screens',
       note: 'Captured by the app itself on Windows 0.2.3 on 2026-11-22. Subtitles are sample lines.',
-      tabs: ['Interpret', 'In-game subtitles', 'Voice room', 'Settings'],
+      tabs: ['Interpret', 'In-game subtitles', 'Settings'],
       open: 'View larger',
       close: 'Close',
     },
@@ -193,7 +193,7 @@ export const home = {
       title: 'Where things stand',
       rows: [
         { label: 'Steam Playtest', value: 'Open' },
-        { label: 'Default build', value: '0.5.0 (Build 27157232)' },
+        { label: 'Default build', value: '0.6.0 (Build 27165051)' },
         { label: 'Full release', value: 'Not scheduled' },
       ],
       more: 'Full development details',
