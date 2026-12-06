@@ -31,7 +31,7 @@ export const home = {
       ctaVideo: '소개 영상 보기',
       meta: ['Windows 11 64비트', '기본은 내 PC에서 처리', '음성·자막 저장 안 함'],
       demoLabel: '게임 위 자막 예시',
-      demoNote: '화면 속 자막은 예시입니다.',
+      demoNote: '배경 게임 장면과 자막은 예시입니다.',
       heardTag: '들린 말',
       captionTag: '자막',
       demo: [
@@ -125,7 +125,7 @@ export const home = {
       ctaVideo: 'Watch the video',
       meta: ['Windows 11 64-bit', 'Runs on your PC by default', 'Voice and subtitles not stored'],
       demoLabel: 'In-game subtitle example',
-      demoNote: 'Subtitles shown are examples.',
+      demoNote: 'The game scene and subtitles are examples.',
       heardTag: 'Heard',
       captionTag: 'Subtitle',
       demo: [

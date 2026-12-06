@@ -24,6 +24,9 @@ export const BRAND = {
 export const MEDIA = {
   video: `${BASE}media/onmal-promo-voice-2026-11.mp4`,
   poster: `${BASE}media/onmal-promo-voice-2026-11-poster.jpg`,
+  /** 첫 화면 오른쪽 무음 반복 영상(8초, 코드로 그린 예시 게임 장면 — tools/hero-loop). */
+  heroLoop: `${BASE}media/onmal-hero-game-loop.mp4`,
+  heroLoopPoster: `${BASE}media/onmal-hero-game-loop-poster.jpg`,
 };
 
 /** Pixel sizes of the screenshots, so the browser can reserve space before they load. */

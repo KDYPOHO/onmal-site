@@ -201,7 +201,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-meta li::before { content: ""; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
 
 .hero-art { position: relative; margin: 0; }
-.hero-grid-art { width: 100%; height: auto; border-radius: var(--r-lg); display: block; opacity: 0.92; }
+.hero-video {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block;
+  border-radius: var(--r-lg); background: #0b111a;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 30px 80px -30px rgb(0 0 0 / 0.7);
+}
 .demo-card {
   position: absolute; left: -8%; right: 8%; bottom: 10%;
   padding: 18px 20px 20px; background: var(--glass-strong);

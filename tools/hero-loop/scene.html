@@ -1,0 +1,60 @@
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="800" height="800"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=800,H=800,L=8;
+const P={ink:'#0b111a',navy:'#2c4f8c',teal:'#1f6f78',gold:'#e2a93b',red:'#c8372d',paper:'#EADFC6'};
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+const r=rnd(7);const stars=[...Array(70)].map(()=>[r()*W*1.3-100,r()*H*0.42,r()*1.4+0.3,r()*6.28]);
+const roofs=(seed,n,base,hmin,hmax)=>{const q=rnd(seed);let a=[],px=-200;for(let i=0;i<n;i++){const w=90+q()*140;a.push([px,w,base-(hmin+q()*(hmax-hmin)),q()]);px+=w*(0.8+q()*0.3)}return a};
+const far=roofs(3,14,500,30,90),mid=roofs(11,10,590,40,100),near=[[-120,260,380,0],[650,280,360,0]];
+const lanterns=[...Array(10)].map((_,i)=>[i*95-40, 455+Math.sin(i*1.3)*14, i*1.7]);
+function roof(px,w,top,base,col,cam,k,glow){
+  const X=px+cam*k; x.fillStyle=col;
+  x.beginPath(); x.moveTo(X-w*0.12,top+24); x.quadraticCurveTo(X+w*0.5,top-6,X+w*1.12,top+24); x.lineTo(X+w*1.02,top+30);x.quadraticCurveTo(X+w*0.5,top+14,X-w*0.02,top+30);x.closePath();x.fill();
+  x.fillRect(X+w*0.06,top+28,w*0.88,base-top);
+  if(glow){x.fillStyle=glow;for(let j=0;j<3;j++){x.fillRect(X+w*(0.18+j*0.25),top+48,w*0.12,18)}}
+}
+function frame(t){
+  const ph=t/L*Math.PI*2, cam=Math.sin(ph)*28, bob=Math.sin(ph*2)*3;
+  x.save(); x.translate(0,bob-170);
+  let g=x.createLinearGradient(0,170,0,H+170);g.addColorStop(0,'#070c16');g.addColorStop(0.45,'#13253f');g.addColorStop(0.62,'#2a3550');g.addColorStop(0.72,'#5a3b2a');g.addColorStop(1,'#0b111a');
+  x.fillStyle=g;x.fillRect(0,150,W,H+40);
+  // moon
+  x.fillStyle='rgba(234,223,198,0.9)';x.beginPath();x.arc(600+cam*0.1,290,34,0,7);x.fill();
+  x.fillStyle='rgba(234,223,198,0.10)';x.beginPath();x.arc(600+cam*0.1,290,80,0,7);x.fill();
+  for(const[s0,s1,s2,s3] of stars){x.fillStyle=`rgba(234,223,198,${0.35+0.35*Math.sin(ph*2+s3)})`;x.fillRect(s0+cam*0.1,s1+170,s2,s2)}
+  for(const[a,w,tp] of far) roof(a,w,tp,620,'#16233a',cam,0.3);
+  for(const[a,w,tp,q] of mid) roof(a,w,tp,660,'#111b2c',cam,0.6,q>0.5?'rgba(226,169,59,0.55)':null);
+  // lanterns + string
+  x.strokeStyle='rgba(234,223,198,0.25)';x.lineWidth=1;x.beginPath();for(const[lx,ly] of lanterns){x.lineTo(lx+cam*0.7,ly-12)}x.stroke();
+  for(const[lx,ly,lp] of lanterns){const X=lx+cam*0.7,f=0.75+0.25*Math.sin(ph*3+lp);
+    let rg=x.createRadialGradient(X,ly,2,X,ly,46);rg.addColorStop(0,`rgba(226,169,59,${0.55*f})`);rg.addColorStop(1,'rgba(226,169,59,0)');x.fillStyle=rg;x.beginPath();x.arc(X,ly,46,0,7);x.fill();
+    x.fillStyle=P.red;x.beginPath();x.ellipse(X,ly,8,11,0,0,7);x.fill();}
+  // street perspective
+  let sg=x.createLinearGradient(0,640,0,980);sg.addColorStop(0,'#3a2a22');sg.addColorStop(1,'#101826');x.fillStyle=sg;x.fillRect(0,640,W,400);
+  x.strokeStyle='rgba(31,111,120,0.35)';x.lineWidth=1.5;
+  for(let i=-8;i<=8;i++){x.beginPath();x.moveTo(400+cam*0.9+i*14,640);x.lineTo(400+cam*1.6+i*260,1000);x.stroke()}
+  for(let j=0;j<6;j++){const yy=640+Math.pow(j/6,1.7)*360;x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}
+  for(const[a,w,tp] of near) roof(a,w,tp,1000,'#080d16',cam,1.0);
+  // moving figure (enemy silhouette) crossing far street
+  const fx=400-Math.cos(ph)*230+cam*0.9, fy=655;
+  x.fillStyle='#05080e';x.beginPath();x.arc(fx,fy-30,9,0,7);x.fill();x.fillRect(fx-7,fy-23,14,24);x.fillRect(fx-6+Math.sin(ph*8)*3,fy,5,14);x.fillRect(fx+1-Math.sin(ph*8)*3,fy,5,14);
+  // marker above enemy
+  x.fillStyle=P.red;x.beginPath();x.moveTo(fx-6,fy-52);x.lineTo(fx+6,fy-52);x.lineTo(fx,fy-44);x.fill();
+  x.restore();
+  // vignette
+  let v=x.createRadialGradient(400,380,200,400,400,560);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.55)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  // HUD: crosshair
+  x.strokeStyle='rgba(234,223,198,0.9)';x.lineWidth=2;
+  [[0,-1],[0,1],[-1,0],[1,0]].forEach(([a,b])=>{x.beginPath();x.moveTo(400+a*7,330+b*7);x.lineTo(400+a*17,330+b*17);x.stroke()});
+  x.fillStyle='rgba(234,223,198,0.9)';x.fillRect(399,329,2,2);
+  // compass strip
+  x.fillStyle='rgba(11,17,26,0.7)';x.beginPath();x.roundRect(250,24,300,30,8);x.fill();
+  x.font='600 13px sans-serif';x.textAlign='center';x.textBaseline='middle';
+  const dirs=['N','NE','E','SE','S','SW','W','NW'];
+  for(let i=-6;i<=14;i++){const px=400+i*45-cam*1.8-90; if(px<262||px>538)continue; const d=dirs[((i%8)+8)%8];
+    x.fillStyle=d==='N'?P.gold:'rgba(234,223,198,0.75)'; x.fillText(d,px,39);}
+  x.fillStyle=P.gold;x.beginPath();x.moveTo(394,56);x.lineTo(406,56);x.lineTo(400,50);x.fill();
+}
+window.frame=frame;
+</script></body></html>

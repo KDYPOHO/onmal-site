@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Play } from 'lucide-react';
-import { LINKS } from '../constants/assets';
+import { LINKS, MEDIA } from '../constants/assets';
 import { home } from '../content/home';
 import { SupportedLanguage } from '../utils/i18n';
-import { DancheongGrid } from './Dancheong';
 
 /**
  * 첫 화면: 핵심 한 줄 + Playtest 버튼만 크게(미니멀),
- * 오른쪽엔 단청 기하 무늬 위에 유리 자막 카드가 떠 있고, 예시 자막이 천천히 바뀝니다.
+ * 오른쪽엔 게임 장면 무음 반복 영상(2026-12-06, '영상 배경 + 좌우 분할') 위에 유리 자막 카드가 떠 있고,
+ * 예시 자막이 천천히 바뀝니다. 움직임 줄이기 설정이면 영상은 첫 장면(포스터)으로 멈춰 있고,
+ * 화면 밖으로 스크롤하면 영상을 멈춰 배터리·CPU를 아낍니다.
  */
 export function Hero({ lang }: { lang: SupportedLanguage }) {
   const t = home[lang].hero;
@@ -20,6 +21,19 @@ export function Hero({ lang }: { lang: SupportedLanguage }) {
     const id = window.setInterval(() => setIndex((i) => (i + 1) % t.demo.length), 3600);
     return () => window.clearInterval(id);
   }, [t.demo.length]);
+
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { el.pause(); return; }
+    const play = () => { el.play().catch(() => undefined); };
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    const watch = new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : el.pause()), { threshold: 0.1 });
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
 
   const line = t.demo[index % t.demo.length];
   const previous = t.demo[(index + t.demo.length - 1) % t.demo.length];
@@ -49,7 +63,8 @@ export function Hero({ lang }: { lang: SupportedLanguage }) {
 
         <figure className="hero-art">
           <div className="hero-glow" aria-hidden="true" />
-          <DancheongGrid className="hero-grid-art" />
+          <video ref={video} className="hero-video" src={MEDIA.heroLoop} poster={MEDIA.heroLoopPoster}
+            width={800} height={800} muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1} />
           <ul className="chips" aria-hidden="true">
             {chips.map((chip, i) => <li className={`glass chip chip-${i + 1}`} key={chip}>{chip}</li>)}
           </ul>
